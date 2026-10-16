@@ -1,5 +1,24 @@
 # 更新日志
 
+## 1.3.1 (2026-10-16)
+
+### 修复
+
+- **补上宿主版本要求（peer 声明）**：本包此前没有 `peerDependencies`，社区市场只能把它判为 `unknown`。市场只认三类声明——`engines.dsh`，以及 `peerDependencies` 里既在**宿主包清单**内、又匹配 `@deepseek-ai/dsh*` 的项（`dshmarket/lib/discovery-compatibility.js` 的 `deriveHostCompatibility`）；一条都没有，插件就无法声明「我支持 0.2.x」。
+  - 现补 5 条，正是 `dsh.client.inject` 已声明的五个包：`@deepseek-ai/dsh-client-runtime` / `dsh-client-locale` / `dsh-client-ui-slots` / `dsh-client-ui-settings` / `dsh-client-ui-theme`，范围统一为 **`^0.1.0-rc.6 || ^0.2.0-rc.1`**。
+  - 为什么是两段式：只写 `^0.2.0-rc.1` 会把仍在 0.1.x 宿主上的用户判成 `incompatible`；两段式同时覆盖 `0.1.0-rc.6` / `0.1.0-rc.8` / `0.1.1-rc.2` / `0.2.0-rc.2` / `0.2.1-alpha.4`。**日后两条线若不可兼得，以 0.2.x 为准，放弃 0.1.x。**
+
+### 变更
+
+- 版本 1.3.0 → 1.3.1（元数据修复，patch）
+- `lib/client.js` 的 `PLUGIN_VERSION` 同步为 `1.3.1`（其余逻辑不变）
+- README（中/英）安装章节的「要求」由「`dsh web 0.1.0-rc.6` 或更新版本」改为「**0.1.0-rc.6+ 或 0.2.x**」
+
+### 发布
+
+- npm：`dsh-theme-manager@1.3.1`
+- GitHub：https://github.com/runcat-tommy/dsh-theme-manager
+
 ## 1.3.0 (2026-09-03)
 
 ### 新增

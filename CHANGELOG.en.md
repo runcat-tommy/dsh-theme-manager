@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.3.1 (2026-10-16)
+
+### Fixed
+
+- **The package declared no host requirement at all, so the marketplace could only read it as `unknown`**: there were no `peerDependencies`, and the market's verdict only considers three kinds of declaration — `engines.dsh`, plus any `peerDependencies` entry that is both in the **host package inventory** and matches `@deepseek-ai/dsh*` (`deriveHostCompatibility` in `dshmarket/lib/discovery-compatibility.js`). With none of them, the plugin cannot say "I support 0.2.x".
+  - Added 5 host peers — exactly the packages `dsh.client.inject` already lists: `@deepseek-ai/dsh-client-runtime` / `dsh-client-locale` / `dsh-client-ui-slots` / `dsh-client-ui-settings` / `dsh-client-ui-theme`, all ranged **`^0.1.0-rc.6 || ^0.2.0-rc.1`**.
+  - Why two segments instead of `^0.2.0-rc.1` alone: declaring only 0.2.x would mark users still on a 0.1.x host as `incompatible`. The two-segment range covers `0.1.0-rc.6` / `0.1.0-rc.8` / `0.1.1-rc.2` / `0.2.0-rc.2` / `0.2.1-alpha.4`. **If the two lines ever cannot coexist, 0.2.x wins and 0.1.x is dropped.**
+
+### Changed
+
+- Version 1.3.0 → 1.3.1 (metadata fix, patch)
+- `PLUGIN_VERSION` in `lib/client.js` now reads `1.3.1` (no other logic change)
+- Both READMEs now state the requirement as "**0.1.0-rc.6+ or 0.2.x**" instead of "`dsh web 0.1.0-rc.6` or newer"
+
+### Release
+
+- npm: `dsh-theme-manager@1.3.1`
+- GitHub: https://github.com/runcat-tommy/dsh-theme-manager
+
 ## 1.3.0 (2026-09-03)
 
 ### Added

@@ -106,7 +106,7 @@ Two-color flags (Japan, Indonesia, Saudi Arabia, Switzerland, …) are handled b
 
 ## Installation
 
-Requires **dsh web 0.1.0-rc.6 or newer**.
+Requires **dsh web 0.1.0-rc.6+ or 0.2.x** (verified on 0.2.0-rc.2).
 
 ### Option 1 — install directly from GitHub (recommended)
 
