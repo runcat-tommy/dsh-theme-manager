@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.0.0 (2026-12-23)
+
+### Release
+
+- npm: `dsh-theme-manager@2.0.0`
+- GitHub: https://github.com/runcat-tommy/dsh-theme-manager
+
+### Changed
+
+- **DeepSeek Harness 0.3 support**: added `engines.dsh: ^0.3.0-rc.4` and moved all five client host peers to the same line; 2.0.0 drops the 0.1.x / 0.2.x claims.
+- **Theme token audit**: replaced the removed `--dsw-alias-font-family` with `--dsw-font-family`; dropped the obsolete `--dsw-specific-sidebar-nav-item-hover` override, letting the host's current `--dsw-alias-interactive-bg-hover` handle the sidebar hover. The remaining tokens registered by 2.0.0 are still assigned by the 0.3.0-rc.4 theme package.
+- Verified theme registration, Settings-page reads, update endpoints and the revised tokens on a real 0.3.0-rc.4 host. Plugin version is now `2.0.0`.
+
 ## 1.3.1 (2026-10-16)
 
 ### Fixed

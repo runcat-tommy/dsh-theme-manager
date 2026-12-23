@@ -106,7 +106,7 @@ English: [README.en.md](README.en.md)
 
 ## 安装
 
-要求：`dsh web` **0.1.0-rc.6+ 或 0.2.x**（已在 0.2.0-rc.2 上实测）。
+要求：DeepSeek Harness **0.3.0-rc.4 或更新版本**（`engines.dsh: ^0.3.0-rc.4`；已在 0.3.0-rc.4 上实测）。
 
 ### 方式一：从 GitHub 直接安装（推荐）
 

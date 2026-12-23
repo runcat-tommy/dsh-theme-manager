@@ -79,6 +79,11 @@ function runFactory({ store, fetchLog, counters = { themeRegister: 0, localeRegi
 }
 
 async function main() {
+  // --- DSH 0.3 theme token contract ---
+  assert.ok(!/["']--dsw-alias-font-family["']\s*:/.test(source), "the removed alias font token must not return to a token map");
+  assert.ok(!/["']--dsw-specific-sidebar-nav-item-hover["']\s*:/.test(source), "the obsolete nav hover token must not return to a token map");
+  assert.ok(source.includes("var(--dsw-font-family"), "the current font-family token must be used");
+
   // --- test 1: normal boot ---
   const store1 = new Map([["dsh.themeManager.update.pending", "0.3.0"]]); // already-current → cleared
   const fetchLog1 = [];
@@ -98,12 +103,12 @@ async function main() {
   console.log("client stub: test 1 passed (boot + registry check + cache)");
 
   // --- test 2: stale pending version (update did not take effect) ---
-  const store2 = new Map([["dsh.themeManager.update.pending", "2.0.0"]]); // newer than current → failed
+  const store2 = new Map([["dsh.themeManager.update.pending", "2.0.1"]]); // newer than current → failed
   const fetchLog2 = [];
   const counters2 = { themeRegister: 0, localeRegister: 0 };
   const r2 = runFactory({ store: store2, fetchLog: fetchLog2, counters: counters2 });
   r2.exportsOut.apply(makeCtx(counters2));
-  assert.equal(r2.localStorage.getItem("dsh.themeManager.update.pending"), "2.0.0", "pending newer than current must stay");
+  assert.equal(r2.localStorage.getItem("dsh.themeManager.update.pending"), "2.0.1", "pending newer than current must stay");
   console.log("client stub: test 2 passed (stale pending retained)");
 
   console.log("client stub: all tests passed");

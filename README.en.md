@@ -106,7 +106,7 @@ Two-color flags (Japan, Indonesia, Saudi Arabia, Switzerland, …) are handled b
 
 ## Installation
 
-Requires **dsh web 0.1.0-rc.6+ or 0.2.x** (verified on 0.2.0-rc.2).
+Requires DeepSeek Harness **0.3.0-rc.4 or newer** (`engines.dsh: ^0.3.0-rc.4`; verified on 0.3.0-rc.4).
 
 ### Option 1 — install directly from GitHub (recommended)
 

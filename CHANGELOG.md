@@ -1,5 +1,18 @@
 # 更新日志
 
+## 2.0.0 (2026-12-23)
+
+### 发布
+
+- npm: `dsh-theme-manager@2.0.0`
+- GitHub: https://github.com/runcat-tommy/dsh-theme-manager
+
+### 变更
+
+- **适配 DeepSeek Harness 0.3**：新增 `engines.dsh: ^0.3.0-rc.4`，五个客户端宿主 peer 更新到同一条线；不再声明兼容 0.1.x / 0.2.x。
+- **主题 token 对表**：将已不存在的 `--dsw-alias-font-family` 改为 `--dsw-font-family`；移除旧的 `--dsw-specific-sidebar-nav-item-hover` 覆盖，侧栏悬停由当前宿主使用的 `--dsw-alias-interactive-bg-hover` 接管。其余 v2.0.0 注册的 token 在 0.3.0-rc.4 的主题包中仍有赋值定义。
+- 在真实 0.3.0-rc.4 宿主中验证主题注册、设置页读取与 token 应用；插件版本同步为 `2.0.0`。
+
 ## 1.3.1 (2026-10-16)
 
 ### 修复
